@@ -111,9 +111,9 @@
 
     .fp-top { top: 2%; left: 50%; transform: translateX(-50%) rotate(-3deg); }
     .fp-bottom { bottom: 2%; left: 50%; transform: translateX(-50%) rotate(4deg); }
-    .fp-left { top: 44%; left: 2%; transform: translateY(-50%) rotate(-6deg); }
+    .fp-left { top: 58%; left: 2%; transform: translateY(-50%) rotate(-6deg); }
     .fp-right { top: 44%; right: 2%; transform: translateY(-50%) rotate(5deg); }
-    .fp-top-left { top: 6%; left: 10%; transform: rotate(-8deg); }
+    .fp-top-left { top: 4%; left: 8%; transform: rotate(-8deg); }
     .fp-bottom-right { bottom: 6%; right: 10%; transform: rotate(7deg); }
 
     /* Pink Envelope */
@@ -209,7 +209,7 @@
       margin-bottom: 14px;
       text-align: center;
       background: #fff;
-      padding: 6px 20px;
+      padding: 6px 24px;
       border-radius: 999px;
       border: 2px solid #2b2d30;
       box-shadow: 0 4px 0 #2b2d30;
@@ -232,29 +232,21 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
     }
 
-    .map-node {
+    /* Invisible clickable hotspots aligned to map-image.webp */
+    .map-hotspot {
       cursor: pointer;
     }
-    .map-node circle.pin-bg {
-      transition: r 0.18s ease, fill 0.18s ease;
+    .map-hotspot rect,
+    .map-hotspot circle {
+      fill: transparent;
+      stroke: transparent;
+      transition: fill 0.18s ease, stroke 0.18s ease;
     }
-    .map-node:hover circle.pin-bg {
-      r: 21;
-      fill: #ff5c5c;
-    }
-    .map-node.visited circle.pin-bg {
-      fill: #34a853;
-    }
-
-    .node-label {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      fill: #222;
-      paint-order: stroke;
-      stroke: #fff;
-      stroke-width: 5px;
-      stroke-linejoin: round;
+    .map-hotspot:hover rect,
+    .map-hotspot:hover circle {
+      fill: rgba(255, 255, 255, 0.22);
+      stroke: rgba(255, 255, 255, 0.85);
+      stroke-width: 3;
     }
 
     /* ================= SCREEN 3: STATION VIEW ================= */
@@ -339,7 +331,7 @@
       }
       .fp-top-left { top: 2%; left: 3%; }
       .fp-bottom-right { bottom: 2%; right: 3%; }
-      .fp-left { left: -2%; top: 50%; }
+      .fp-left { left: -2%; top: 62%; }
       .fp-right { right: -2%; top: 50%; }
     }
   </style>
@@ -373,58 +365,42 @@
 
   <!-- ================= SCREEN 2: MAP ================= -->
   <section id="screen-map" class="screen">
-    <div class="map-title">התחנות שלנו — לחצו על נקודה במפה</div>
+    <div class="map-title">לחצו על נקודה</div>
 
     <div class="map-wrapper">
       <svg dir="ltr" viewBox="0 0 1120 520" class="map-svg" xmlns="http://www.w3.org/2000/svg">
         <!-- תמונת המפה המלאה מתיקיית media -->
-        <image href="media/map-image.png" x="0" y="0" width="1120" height="520" preserveAspectRatio="xMidYMid slice" />
+        <image href="media/map-image.webp" x="0" y="0" width="1120" height="520" preserveAspectRatio="xMidYMid slice" />
 
-        <!-- Red dashed line connecting all 6 stations -->
-        <path d="M 155 252 Q 210 218 265 268 T 365 252 Q 490 200 615 245 Q 765 290 895 240 Q 955 215 995 265"
-              fill="none" stroke="#d93838" stroke-width="6" stroke-dasharray="13 10" stroke-linecap="round"/>
-
-        <!-- 6 Clickable Stations (אפשר להזיז cx / cy כדי לדייק על map-image) -->
+        <!-- כפתורים שקופים הממוקמים בול על התחנות שבמפה -->
         <!-- 1: חיפה -->
-        <g class="map-node" id="node-1" onclick="openStation(1)">
-          <circle class="pin-bg" cx="155" cy="252" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
-          <text x="155" y="258" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">1</text>
-          <text x="155" y="224" text-anchor="middle" class="node-label">חיפה</text>
+        <g class="map-hotspot" onclick="openStation(1)" aria-label="חיפה">
+          <rect x="42" y="255" width="76" height="82" rx="14" />
         </g>
 
         <!-- 2: בת ים -->
-        <g class="map-node" id="node-2" onclick="openStation(2)">
-          <circle class="pin-bg" cx="265" cy="268" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
-          <text x="265" y="274" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">2</text>
-          <text x="265" y="308" text-anchor="middle" class="node-label">בת ים</text>
+        <g class="map-hotspot" onclick="openStation(2)" aria-label="בת ים">
+          <rect x="132" y="328" width="72" height="72" rx="14" />
         </g>
 
         <!-- 3: יפו -->
-        <g class="map-node" id="node-3" onclick="openStation(3)">
-          <circle class="pin-bg" cx="365" cy="252" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
-          <text x="365" y="258" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">3</text>
-          <text x="365" y="224" text-anchor="middle" class="node-label">יפו</text>
+        <g class="map-hotspot" onclick="openStation(3)" aria-label="יפו">
+          <rect x="198" y="346" width="60" height="70" rx="14" />
         </g>
 
         <!-- 4: ניו יורק -->
-        <g class="map-node" id="node-4" onclick="openStation(4)">
-          <circle class="pin-bg" cx="615" cy="245" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
-          <text x="615" y="251" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">4</text>
-          <text x="615" y="216" text-anchor="middle" class="node-label">ניו יורק</text>
+        <g class="map-hotspot" onclick="openStation(4)" aria-label="ניו יורק">
+          <rect x="595" y="245" width="88" height="88" rx="14" />
         </g>
 
         <!-- 5: קריבוי רוג -->
-        <g class="map-node" id="node-5" onclick="openStation(5)">
-          <circle class="pin-bg" cx="895" cy="240" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
-          <text x="895" y="246" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">5</text>
-          <text x="895" y="210" text-anchor="middle" class="node-label">קריבוי רוג</text>
+        <g class="map-hotspot" onclick="openStation(5)" aria-label="קריבוי רוג">
+          <rect x="880" y="295" width="96" height="70" rx="14" />
         </g>
 
         <!-- 6: קירובוגרד -->
-        <g class="map-node" id="node-6" onclick="openStation(6)">
-          <circle class="pin-bg" cx="995" cy="265" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
-          <text x="995" y="271" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">6</text>
-          <text x="995" y="305" text-anchor="middle" class="node-label">קירובוגרד</text>
+        <g class="map-hotspot" onclick="openStation(6)" aria-label="קירובוגרד">
+          <rect x="815" y="218" width="122" height="62" rx="14" />
         </g>
       </svg>
     </div>
@@ -513,9 +489,6 @@
 
     function openStation(id) {
       const s = stations[id];
-      const node = document.getElementById("node-" + id);
-      if (node) node.classList.add("visited");
-
       const card = document.getElementById("station-card");
       let bodyHTML = "";
 
