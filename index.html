@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>יום נישואין 2026 - מרינה + יבגני</title>
+  <style>
+    :root {
+      --bg-silver: #cfd3d8;
+      --bg-silver-dark: #bec4cb;
+      --pink-env: #f4a6be;
+      --pink-env-dark: #e689a7;
+      --pink-env-flap: #f8b8cb;
+      --ink: #2b2d30;
+      --card-bg: #fff9fb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #dce0e4 0%, var(--bg-silver) 55%, var(--bg-silver-dark) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Screen management */
+    .screen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      padding: 24px;
+      animation: fadeIn 0.45s ease;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Back button top-left */
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 50;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid #2b2d30;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #2b2d30;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .back-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #2b2d30;
+    }
+    .back-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #2b2d30;
+    }
+
+    /* ================= SCREEN 1: ENVELOPE ================= */
+    #screen-envelope {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(92vw, 900px);
+      height: min(86vh, 660px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Floating surrounding photos */
+    .floating-photo {
+      position: absolute;
+      width: clamp(92px, 16vw, 155px);
+      height: clamp(92px, 16vw, 155px);
+      object-fit: cover;
+      border-radius: 10px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      background: #e9ecef;
+      z-index: 1;
+      transition: transform 0.25s ease;
+    }
+    .floating-photo:hover {
+      transform: scale(1.06) rotate(0deg) !important;
+      z-index: 5;
+    }
+
+    .fp-top { top: 2%; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+    .fp-bottom { bottom: 2%; left: 50%; transform: translateX(-50%) rotate(4deg); }
+    .fp-left { top: 44%; left: 2%; transform: translateY(-50%) rotate(-6deg); }
+    .fp-right { top: 44%; right: 2%; transform: translateY(-50%) rotate(5deg); }
+    .fp-top-left { top: 6%; left: 10%; transform: rotate(-8deg); }
+    .fp-bottom-right { bottom: 6%; right: 10%; transform: rotate(7deg); }
+
+    /* Pink Envelope */
+    .envelope-btn {
+      position: relative;
+      z-index: 10;
+      width: clamp(270px, 46vw, 390px);
+      height: clamp(190px, 32vw, 260px);
+      background: var(--pink-env);
+      border: 3px solid #2b2d30;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .envelope-btn:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.26);
+    }
+    .envelope-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54%;
+      background: var(--pink-env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid rgba(43, 45, 48, 0.15);
+      transition: transform 0.45s ease;
+      transform-origin: top center;
+      z-index: 1;
+    }
+    .envelope-btn.opening::before {
+      transform: rotateX(160deg);
+    }
+    .envelope-btn::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: var(--pink-env-dark);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .env-text {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid #2b2d30;
+      box-shadow: 0 4px 0 rgba(43, 45, 48, 0.18);
+    }
+    .env-title {
+      font-size: clamp(1.55rem, 3.6vw, 2.2rem);
+      font-weight: 900;
+      color: #b8325f;
+      line-height: 1.15;
+    }
+    .env-sub {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      font-weight: 700;
+      color: #444;
+      margin-top: 4px;
+    }
+    .env-hint {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    /* ================= SCREEN 2: MAP ================= */
+    #screen-map {
+      justify-content: center;
+      padding-top: 72px;
+    }
+
+    .map-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+      text-align: center;
+      background: #fff;
+      padding: 6px 20px;
+      border-radius: 999px;
+      border: 2px solid #2b2d30;
+      box-shadow: 0 4px 0 #2b2d30;
+    }
+
+    .map-wrapper {
+      width: min(98vw, 1180px);
+      overflow-x: auto;
+      padding: 10px 6px 20px;
+    }
+
+    .map-svg {
+      display: block;
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+      border-radius: 22px;
+      border: 4px solid #2b2d30;
+      background: #dfe4e8;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .map-node {
+      cursor: pointer;
+    }
+    .map-node circle.pin-bg {
+      transition: r 0.18s ease, fill 0.18s ease;
+    }
+    .map-node:hover circle.pin-bg {
+      r: 21;
+      fill: #ff5c5c;
+    }
+    .map-node.visited circle.pin-bg {
+      fill: #34a853;
+    }
+
+    .node-label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      fill: #222;
+      paint-order: stroke;
+      stroke: #fff;
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    /* ================= SCREEN 3: STATION VIEW ================= */
+    #screen-station {
+      padding-top: 76px;
+      justify-content: center;
+    }
+
+    .station-card {
+      width: min(94vw, 920px);
+      background: var(--card-bg);
+      border: 3px solid #2b2d30;
+      border-radius: 20px;
+      padding: clamp(20px, 4vw, 34px);
+      box-shadow: 0 10px 0 #2b2d30;
+    }
+
+    .station-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .station-badge {
+      display: inline-block;
+      background: var(--pink-env);
+      color: #2b2d30;
+      border: 2px solid #2b2d30;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .station-title {
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+    }
+
+    .station-grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .station-single {
+      display: flex;
+      justify-content: center;
+    }
+
+    .greeting-box {
+      background: #ffffff;
+      border: 2px solid #2b2d30;
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 1.12rem;
+      line-height: 1.75;
+      white-space: pre-line;
+      box-shadow: 0 5px 0 rgba(43, 45, 48, 0.12);
+    }
+
+    .media-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #2b2d30;
+      background: #111;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+    .media-box img,
+    .media-box video {
+      display: block;
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+    }
+    .station-single .media-box {
+      max-width: 680px;
+    }
+
+    @media (max-width: 720px) {
+      .station-grid-two {
+        grid-template-columns: 1fr;
+      }
+      .fp-top-left { top: 2%; left: 3%; }
+      .fp-bottom-right { bottom: 2%; right: 3%; }
+      .fp-left { left: -2%; top: 50%; }
+      .fp-right { right: -2%; top: 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back button (hidden on Screen 1) -->
+  <button id="back-btn" class="back-btn" style="display:none;" onclick="goBack()">← חזרה</button>
+
+  <!-- ================= SCREEN 1: ENVELOPE ================= -->
+  <section id="screen-envelope" class="screen active">
+    <div class="envelope-stage">
+      <!-- 6 תמונות מסביב למעטפה -->
+      <img src="media/image_1.jpg" alt="תמונה 1" class="floating-photo fp-top" />
+      <img src="media/image_2.jpg" alt="תמונה 2" class="floating-photo fp-bottom" />
+      <img src="media/image_3.jpg" alt="תמונה 3" class="floating-photo fp-right" />
+      <img src="media/image_4.jpg" alt="תמונה 4" class="floating-photo fp-left" />
+      <img src="media/image_5.jpg" alt="תמונה 5" class="floating-photo fp-top-left" />
+      <img src="media/image_6.jpg" alt="תמונה 6" class="floating-photo fp-bottom-right" />
+
+      <!-- המעטפה הורודה במרכז -->
+      <button id="envelope-btn" class="envelope-btn" onclick="openEnvelope()">
+        <div class="env-text">
+          <div class="env-title">יום נישואין 2026</div>
+          <div class="env-sub">מרינה + יבגני</div>
+          <div class="env-hint">לחצו כדי לפתוח ✨</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: MAP ================= -->
+  <section id="screen-map" class="screen">
+    <div class="map-title">התחנות שלנו — לחצו על נקודה במפה</div>
+
+    <div class="map-wrapper">
+      <svg dir="ltr" viewBox="0 0 1120 520" class="map-svg" xmlns="http://www.w3.org/2000/svg">
+        <!-- תמונת המפה המלאה מתיקיית media -->
+        <image href="media/map-image.png" x="0" y="0" width="1120" height="520" preserveAspectRatio="xMidYMid slice" />
+
+        <!-- Red dashed line connecting all 6 stations -->
+        <path d="M 155 252 Q 210 218 265 268 T 365 252 Q 490 200 615 245 Q 765 290 895 240 Q 955 215 995 265"
+              fill="none" stroke="#d93838" stroke-width="6" stroke-dasharray="13 10" stroke-linecap="round"/>
+
+        <!-- 6 Clickable Stations (אפשר להזיז cx / cy כדי לדייק על map-image) -->
+        <!-- 1: חיפה -->
+        <g class="map-node" id="node-1" onclick="openStation(1)">
+          <circle class="pin-bg" cx="155" cy="252" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
+          <text x="155" y="258" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">1</text>
+          <text x="155" y="224" text-anchor="middle" class="node-label">חיפה</text>
+        </g>
+
+        <!-- 2: בת ים -->
+        <g class="map-node" id="node-2" onclick="openStation(2)">
+          <circle class="pin-bg" cx="265" cy="268" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
+          <text x="265" y="274" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">2</text>
+          <text x="265" y="308" text-anchor="middle" class="node-label">בת ים</text>
+        </g>
+
+        <!-- 3: יפו -->
+        <g class="map-node" id="node-3" onclick="openStation(3)">
+          <circle class="pin-bg" cx="365" cy="252" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
+          <text x="365" y="258" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">3</text>
+          <text x="365" y="224" text-anchor="middle" class="node-label">יפו</text>
+        </g>
+
+        <!-- 4: ניו יורק -->
+        <g class="map-node" id="node-4" onclick="openStation(4)">
+          <circle class="pin-bg" cx="615" cy="245" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
+          <text x="615" y="251" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">4</text>
+          <text x="615" y="216" text-anchor="middle" class="node-label">ניו יורק</text>
+        </g>
+
+        <!-- 5: קריבוי רוג -->
+        <g class="map-node" id="node-5" onclick="openStation(5)">
+          <circle class="pin-bg" cx="895" cy="240" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
+          <text x="895" y="246" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">5</text>
+          <text x="895" y="210" text-anchor="middle" class="node-label">קריבוי רוג</text>
+        </g>
+
+        <!-- 6: קירובוגרד -->
+        <g class="map-node" id="node-6" onclick="openStation(6)">
+          <circle class="pin-bg" cx="995" cy="265" r="18" fill="#d93838" stroke="#2b2d30" stroke-width="4"/>
+          <text x="995" y="271" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">6</text>
+          <text x="995" y="305" text-anchor="middle" class="node-label">קירובוגרד</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: STATION DETAIL ================= -->
+  <section id="screen-station" class="screen">
+    <div id="station-card" class="station-card"></div>
+  </section>
+
+  <script>
+    const stations = {
+      1: {
+        title: "חיפה",
+        layout: "text-right-video-left", // ברכה מימין, סרטון משמאל
+        text: "כאן תדביק את הברכה של תחנה 1 (חיפה).\nיום נישואין שמח מרינה ויבגני!",
+        video: "media/video_1.mp4"
+      },
+      2: {
+        title: "בת ים",
+        layout: "two-videos", // שני סרטונים
+        video1: "media/video_2.mp4",
+        video2: "media/video_3.mp4"
+      },
+      3: {
+        title: "יפו",
+        layout: "text-right-image-left", // תמונה משמאל, ברכה מימין
+        text: "כאן תדביק את הברכה של תחנה 3 (יפו).",
+        image: "media/image_7.jpg"
+      },
+      4: {
+        title: "ניו יורק",
+        layout: "text-right-image-left", // תמונה משמאל, ברכה מימין
+        text: "כאן תדביק את הברכה של תחנה 4 (ניו יורק).",
+        image: "media/image_8.jpg"
+      },
+      5: {
+        title: "קריבוי רוג",
+        layout: "video-only", // סרטון בלבד
+        video: "media/video_4.mp4"
+      },
+      6: {
+        title: "קירובוגרד",
+        layout: "video-only", // סרטון בלבד
+        video: "media/video_5.mp4"
+      }
+    };
+
+    let currentScreen = "envelope";
+
+    function showScreen(name) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById("screen-" + name).classList.add("active");
+      currentScreen = name;
+
+      const backBtn = document.getElementById("back-btn");
+      if (name === "envelope") {
+        backBtn.style.display = "none";
+      } else if (name === "map") {
+        backBtn.style.display = "inline-block";
+        backBtn.textContent = "← חזרה למעטפה";
+      } else if (name === "station") {
+        backBtn.style.display = "inline-block";
+        backBtn.textContent = "← חזרה למפה";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openEnvelope() {
+      const btn = document.getElementById("envelope-btn");
+      btn.classList.add("opening");
+      setTimeout(() => {
+        showScreen("map");
+        btn.classList.remove("opening");
+      }, 360);
+    }
+
+    function goBack() {
+      document.querySelectorAll("video").forEach(v => v.pause());
+      if (currentScreen === "station") {
+        showScreen("map");
+      } else if (currentScreen === "map") {
+        showScreen("envelope");
+      }
+    }
+
+    function openStation(id) {
+      const s = stations[id];
+      const node = document.getElementById("node-" + id);
+      if (node) node.classList.add("visited");
+
+      const card = document.getElementById("station-card");
+      let bodyHTML = "";
+
+      if (s.layout === "text-right-video-left") {
+        bodyHTML = `
+          <div class="station-grid-two">
+            <div class="greeting-box">${s.text}</div>
+            <div class="media-box"><video src="${s.video}" controls playsinline></video></div>
+          </div>
+        `;
+      } else if (s.layout === "text-right-image-left") {
+        bodyHTML = `
+          <div class="station-grid-two">
+            <div class="greeting-box">${s.text}</div>
+            <div class="media-box"><img src="${s.image}" alt="${s.title}" /></div>
+          </div>
+        `;
+      } else if (s.layout === "two-videos") {
+        bodyHTML = `
+          <div class="station-grid-two">
+            <div class="media-box"><video src="${s.video1}" controls playsinline></video></div>
+            <div class="media-box"><video src="${s.video2}" controls playsinline></video></div>
+          </div>
+        `;
+      } else if (s.layout === "video-only") {
+        bodyHTML = `
+          <div class="station-single">
+            <div class="media-box"><video src="${s.video}" controls playsinline></video></div>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="station-header">
+          <div class="station-badge">תחנה ${id} מתוך 6</div>
+          <h2 class="station-title">${s.title}</h2>
+        </div>
+        ${bodyHTML}
+      `;
+
+      showScreen("station");
+    }
+  </script>
+</body>
+</html>
